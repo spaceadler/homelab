@@ -128,14 +128,8 @@ A compromised home screen can only *ask* for one of those listed actions.
 ### Pi-hole
 ![Pi-hole](screenshots/Pi-hole.png)
 
-### Glance
-![Glance](screenshots/Glance.png)
-
 ### Beszel
 ![Beszel](screenshots/Beszel.png)
-
-### Immich
-![Immich](screenshots/Immich.png)
 
 ### Navidrome
 ![Navidrome](screenshots/Navidrome.png)
