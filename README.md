@@ -119,41 +119,6 @@ A compromised home screen can only *ask* for one of those listed actions.
 | [docs/hardware.md](docs/hardware.md) | The reference Raspberry Pi 4 build |
 | [CODEMAP.md](CODEMAP.md) | Files, hub functions and the call graph, generated from the code |
 
-<details>
-  <summary>Screenshots</summary>
-
-### Tailscale
-![Tailscale](screenshots/Tailscale.png)
-
-### Pi-hole
-![Pi-hole](screenshots/Pi-hole.png)
-
-### Beszel
-![Beszel](screenshots/Beszel.png)
-
-### Navidrome
-![Navidrome](screenshots/Navidrome.png)
-
-### Stremio
-![Stremio](screenshots/Stremio.png)
-
-### Memos
-![Memos](screenshots/Memos.png)
-
-### Vikunja
-![Vikunja](screenshots/Vikunja.png)
-
-### Ghostfolio
-![Ghostfolio](screenshots/Ghostfolio.png)
-
-### Syncthing
-![syncthing](screenshots/syncthing.png)
-
-### qBittorrent
-![qB](screenshots/qB.png)
-
-</details>
-
 ## Credits
 
 - **Home screen:** [adlerOS](https://github.com/spaceadler/adleros), which credits its design (after umbrelOS, reimplemented, no umbrelOS code or artwork), its font (Inter, SIL OFL) and its wallpapers (NASA, public domain).
