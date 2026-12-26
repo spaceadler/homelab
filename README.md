@@ -134,9 +134,6 @@ A compromised home screen can only *ask* for one of those listed actions.
 ### Beszel
 ![Beszel](screenshots/Beszel.png)
 
-### Cup
-![Cup](screenshots/Cup.png)
-
 ### Immich
 ![Immich](screenshots/Immich.png)
 
@@ -154,12 +151,6 @@ A compromised home screen can only *ask* for one of those listed actions.
 
 ### Ghostfolio
 ![Ghostfolio](screenshots/Ghostfolio.png)
-
-### Maybe
-![Maybe](screenshots/Maybe.png)
-
-### File Browser
-![File_Browser](screenshots/File_Browser.png)
 
 ### Syncthing
 ![syncthing](screenshots/syncthing.png)
