@@ -43,4 +43,39 @@ for t in /cryptpad/customize.dist/template.js /cryptpad/www/login/main.js /crypt
         echo "adlerOS: ${t#/cryptpad/} has changed upstream; not patched (that page stays out of windows)"
     fi
 done
-exec npm start
+
+# CryptPad gives its workers 15 seconds to get ready. On a busy Pi they need
+# up to a minute, and then it never opens its port, though it still says
+# "server ready". So they get 150 seconds.
+for t in http core storage; do
+    t=/cryptpad/node_modules/cryptpad-server/build/$t.js
+    if grep -q "}, 150e3);" "$t"; then
+        :
+    elif [ "$(grep -c "}, 15e3);" "$t")" = 1 ]; then
+        sed -i 's|}, 15e3);|}, 150e3);|' "$t"
+        echo "start: ${t##*/} waits 150 seconds for its workers"
+    else
+        echo "start: ${t##*/} has changed upstream, its waiting time is as it ships"
+    fi
+done
+
+# If the port still isn't open after START_LIMIT seconds, stop: Docker then
+# starts the container again (restart: unless-stopped), until it works.
+npm start &
+pid=$!
+trap 'kill -TERM $pid 2>/dev/null; wait $pid; exit 0' TERM INT
+waited=0
+while kill -0 $pid 2>/dev/null; do
+    if curl -s -o /dev/null -m 5 http://localhost:3000/; then
+        echo "start: the port is open"
+        break
+    fi
+    if [ $waited -ge "${START_LIMIT:-600}" ]; then
+        echo "start: the port isn't open after $waited seconds, starting over"
+        exit 1
+    fi
+    sleep 5 &
+    wait $!
+    waited=$((waited + 5))
+done
+wait $pid
