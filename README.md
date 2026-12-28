@@ -122,7 +122,7 @@ A compromised home screen can only *ask* for one of those listed actions.
 <details>
   <summary>Screenshots</summary>
 
-Taken on a demo install. The photos are from NASA, and the tasks and documents are made up.
+Taken on a demo install, where everything is made up: the people, the tasks, the documents, the notes and the route on the map. The photos are from NASA.
 
 ### adlerOS
 ![adlerOS](screenshots/adlerOS.png)
@@ -130,17 +130,95 @@ Taken on a demo install. The photos are from NASA, and the tasks and documents a
 ### adlerOS, desktop mode
 ![adlerOS, desktop mode](screenshots/adlerOS-windows.png)
 
+### 4get
+![4get](screenshots/4get.png)
+
+### Audiobookshelf
+![Audiobookshelf](screenshots/Audiobookshelf.png)
+
+### Beszel
+![Beszel](screenshots/Beszel.png)
+
+### BookStack
+![BookStack](screenshots/BookStack.png)
+
+### CryptPad
+![CryptPad](screenshots/CryptPad.png)
+
+### Dawarich
+![Dawarich](screenshots/Dawarich.png)
+
+### Ghostfolio
+![Ghostfolio](screenshots/Ghostfolio.png)
+
+### Gitea
+![Gitea](screenshots/Gitea.png)
+
+### Glance
+![Glance](screenshots/Glance.png)
+
+### Globnotes
+![Globnotes](screenshots/Globnotes.png)
+
 ### Immich
 ![Immich](screenshots/Immich.png)
+
+### Jellyfin
+![Jellyfin](screenshots/Jellyfin.png)
+
+### Karakeep
+![Karakeep](screenshots/Karakeep.png)
+
+### Kavita
+![Kavita](screenshots/Kavita.png)
+
+### Kiwix
+![Kiwix](screenshots/Kiwix.png)
+
+### Mealie
+![Mealie](screenshots/Mealie.png)
+
+### Memos
+![Memos](screenshots/Memos.png)
+
+### Monica
+![Monica](screenshots/Monica.png)
 
 ### Navidrome
 ![Navidrome](screenshots/Navidrome.png)
 
+### Nginx Proxy Manager
+![Nginx Proxy Manager](screenshots/Nginx-Proxy-Manager.png)
+
+### Nomie
+![Nomie](screenshots/Nomie.png)
+
 ### Paperless-ngx
 ![Paperless-ngx](screenshots/Paperless-ngx.png)
 
+### Pi-hole
+![Pi-hole](screenshots/Pi-hole.png)
+
+### qBittorrent
+![qBittorrent](screenshots/qBittorrent.png)
+
+### Radicale
+![Radicale](screenshots/Radicale.png)
+
+### Stremio
+![Stremio](screenshots/Stremio.png)
+
+### Syncthing
+![Syncthing](screenshots/Syncthing.png)
+
+### Vaultwarden
+![Vaultwarden](screenshots/Vaultwarden.png)
+
 ### Vikunja
 ![Vikunja](screenshots/Vikunja.png)
+
+### Yamtrack
+![Yamtrack](screenshots/Yamtrack.png)
 
 </details>
 
