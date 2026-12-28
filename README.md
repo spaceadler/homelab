@@ -227,5 +227,15 @@ A compromised home screen can only *ask* for one of those listed actions.
 - **Home screen:** [adlerOS](https://github.com/spaceadler/adleros), which credits its design (after umbrelOS, reimplemented, no umbrelOS code or artwork), its font (Inter, SIL OFL) and its wallpapers (NASA, public domain).
 - **App icons:** fetched at runtime from [dashboard-icons](https://github.com/homarr-labs/dashboard-icons). Each icon belongs to its app's project.
 
+## Licence
+
+This repo's own files (the install script, the compose files, the templates and the docs) are under the [MIT License](LICENSE), copyright spaceadler. Use them, change them and share them.
+
+It doesn't cover the apps. Every app and image this repo downloads or starts belongs to its owners and stays under its own licence, with all rights reserved to them, and the same goes for their names, logos and icons, also in the screenshots. Check an app's licence before you use it for more than your own home.
+
+- **adlerOS** is a separate repo under the [PolyForm Noncommercial License](https://github.com/spaceadler/adleros/blob/main/LICENSE), so it isn't MIT.
+- **CryptPad:** [`infra.js.template`](containers/productivity/cryptpad/infra.js.template) comes from CryptPad and stays under [AGPL-3.0-or-later](https://www.gnu.org/licenses/agpl-3.0.html), copyright XWiki CryptPad Team and contributors.
+- **Immich:** its [compose file](containers/media/immich/docker-compose.yml) is based on [Immich's official one](https://github.com/immich-app/immich), which is under AGPL-3.0.
+
 ---
 *powered by logic, coffee, and many sleepless nights*
