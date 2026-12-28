@@ -6,100 +6,100 @@
 Taken on a demo install, where everything is made up: the people, the tasks, the documents, the notes and the route on the map. The photos are from NASA.
 
 ### adlerOS
-![adlerOS](screenshots/adlerOS.png)
+![adlerOS](screenshots/adlerOS.webp)
 
 ### adlerOS, desktop mode
-![adlerOS, desktop mode](screenshots/adlerOS-windows.png)
+![adlerOS, desktop mode](screenshots/adlerOS-windows.webp)
 
 ### 4get
-![4get](screenshots/4get.png)
+![4get](screenshots/4get.webp)
 
 ### Audiobookshelf
-![Audiobookshelf](screenshots/Audiobookshelf.png)
+![Audiobookshelf](screenshots/Audiobookshelf.webp)
 
 ### Beszel
-![Beszel](screenshots/Beszel.png)
+![Beszel](screenshots/Beszel.webp)
 
 ### BookStack
-![BookStack](screenshots/BookStack.png)
+![BookStack](screenshots/BookStack.webp)
 
 ### CryptPad
-![CryptPad](screenshots/CryptPad.png)
+![CryptPad](screenshots/CryptPad.webp)
 
 ### Dawarich
-![Dawarich](screenshots/Dawarich.png)
+![Dawarich](screenshots/Dawarich.webp)
 
 ### Ghostfolio
-![Ghostfolio](screenshots/Ghostfolio.png)
+![Ghostfolio](screenshots/Ghostfolio.webp)
 
 ### Gitea
-![Gitea](screenshots/Gitea.png)
+![Gitea](screenshots/Gitea.webp)
 
 ### Glance
-![Glance](screenshots/Glance.png)
+![Glance](screenshots/Glance.webp)
 
 ### Globnotes
-![Globnotes](screenshots/Globnotes.png)
+![Globnotes](screenshots/Globnotes.webp)
 
 ### Immich
-![Immich](screenshots/Immich.png)
+![Immich](screenshots/Immich.webp)
 
 ### Jellyfin
-![Jellyfin](screenshots/Jellyfin.png)
+![Jellyfin](screenshots/Jellyfin.webp)
 
 ### Karakeep
-![Karakeep](screenshots/Karakeep.png)
+![Karakeep](screenshots/Karakeep.webp)
 
 ### Kavita
-![Kavita](screenshots/Kavita.png)
+![Kavita](screenshots/Kavita.webp)
 
 ### Kiwix
-![Kiwix](screenshots/Kiwix.png)
+![Kiwix](screenshots/Kiwix.webp)
 
 ### Mealie
-![Mealie](screenshots/Mealie.png)
+![Mealie](screenshots/Mealie.webp)
 
 ### Memos
-![Memos](screenshots/Memos.png)
+![Memos](screenshots/Memos.webp)
 
 ### Monica
-![Monica](screenshots/Monica.png)
+![Monica](screenshots/Monica.webp)
 
 ### Navidrome
-![Navidrome](screenshots/Navidrome.png)
+![Navidrome](screenshots/Navidrome.webp)
 
 ### Nginx Proxy Manager
-![Nginx Proxy Manager](screenshots/Nginx-Proxy-Manager.png)
+![Nginx Proxy Manager](screenshots/Nginx-Proxy-Manager.webp)
 
 ### Nomie
-![Nomie](screenshots/Nomie.png)
+![Nomie](screenshots/Nomie.webp)
 
 ### Paperless-ngx
-![Paperless-ngx](screenshots/Paperless-ngx.png)
+![Paperless-ngx](screenshots/Paperless-ngx.webp)
 
 ### Pi-hole
-![Pi-hole](screenshots/Pi-hole.png)
+![Pi-hole](screenshots/Pi-hole.webp)
 
 ### qBittorrent
-![qBittorrent](screenshots/qBittorrent.png)
+![qBittorrent](screenshots/qBittorrent.webp)
 
 ### Radicale
-![Radicale](screenshots/Radicale.png)
+![Radicale](screenshots/Radicale.webp)
 
 ### Stremio
-![Stremio](screenshots/Stremio.png)
+![Stremio](screenshots/Stremio.webp)
 
 ### Syncthing
-![Syncthing](screenshots/Syncthing.png)
+![Syncthing](screenshots/Syncthing.webp)
 
 ### Vaultwarden
-![Vaultwarden](screenshots/Vaultwarden.png)
+![Vaultwarden](screenshots/Vaultwarden.webp)
 
 ### Vikunja
-![Vikunja](screenshots/Vikunja.png)
+![Vikunja](screenshots/Vikunja.webp)
 
 ### Yamtrack
-![Yamtrack](screenshots/Yamtrack.png)
+![Yamtrack](screenshots/Yamtrack.webp)
 
 </details>
 
