@@ -21,7 +21,7 @@ the apps themselves, are specific to your machine, and are never committed;
 │   │                       #   with adlerOS itself in core/os/adleros)
 │   ├── system/             # glance · beszel · cup
 │   ├── media/              # immich · stremio · navidrome · jellyfin ·
-│   │                       #   audiobookshelf
+│   │                       #   audiobookshelf · viniplay
 │   ├── knowledge/          # globnotes · memos · bookstack · miniflux ·
 │   │                       #   karakeep · kiwix · 4get
 │   ├── productivity/       # vikunja · super-productivity · radicale ·

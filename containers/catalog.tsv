@@ -24,6 +24,7 @@ media	stremio	watch	5543	di:stremio	Stremio	Streaming server for the Stremio app
 media	navidrome	music	4533	di:navidrome	Navidrome	Music streaming (Subsonic apps work too)
 media	jellyfin	media	8096	di:jellyfin	Jellyfin	Films and series, streamed to every device
 media	audiobookshelf	audiobook	13378	di:audiobookshelf	Audiobookshelf	Audiobooks, podcasts and e-books
+media	viniplay	tv	8998	-	ViniPlay	Live TV with a TV guide and recordings
 knowledge	globnotes	notes	8487	-	Globnotes	Markdown notes in storage/Notes (Obsidian-compatible)
 knowledge	memos	memos	5230	di:memos	Memos	Quick thoughts, Twitter-style
 knowledge	bookstack	books	6875	di:bookstack	BookStack	Wiki: shelves, books, chapters, pages

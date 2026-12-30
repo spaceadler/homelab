@@ -39,6 +39,7 @@ installer reads.
 | Navidrome | Music streaming (Subsonic apps work too) | `http://music.homelab.local` | 4533 |
 | Jellyfin | Films and series, streamed to every device | `http://media.homelab.local` | 8096 |
 | Audiobookshelf | Audiobooks, podcasts and e-books | `http://audiobook.homelab.local` | 13378 |
+| ViniPlay | Live TV with a TV guide and recordings | `http://tv.homelab.local` | 8998 |
 
 ### Knowledge
 
@@ -107,6 +108,7 @@ Places and Home. Your data stays in each app, with its own accounts.
 | Contacts | Radicale, and Monica for your notes about people |
 | Tasks | Vikunja |
 | Videos | Jellyfin |
+| Live TV | ViniPlay, for the TV guide and recordings |
 | Podcasts, Books | Audiobookshelf |
 | News | Miniflux |
 | Home | Home Assistant |
@@ -142,6 +144,7 @@ Do that before you share your tailnet with anyone. The exceptions:
 | Radicale | `RADICALE_USER` / `RADICALE_PASSWORD` |
 | Miniflux | `admin` / `MINIFLUX_ADMIN_PASSWORD` |
 | Jellyfin | Its first page is a wizard that makes your account. Add a library on `/media/Movies` and one on `/media/Shows`. |
+| ViniPlay | Its first page makes your admin account. Take a password you use nowhere else, since ViniPlay keeps it readable. Then add your playlist and the address of a TV guide (EPG) in its settings. |
 | Home Assistant | Its first page makes your account, then looks for devices at home. |
 | Super Productivity sync | `WEBDAV_USERNAME` / `WEBDAV_PASSWORD`, under Settings → Sync → WebDAV |
 | Nomie's database | `admin` / `NOMIE_COUCHDB_PASSWORD`, under Settings → Storage → CouchDB |

@@ -1,0 +1,16 @@
+# ViniPlay: live TV from your IPTV playlists, with a TV guide and recordings
+# (./dvr). The first account is the admin. adlerOS's Live TV shows what's in it.
+# Leave NODE_ENV out: with "production", it only keeps a login over HTTPS.
+services:
+  viniplay:
+    image: ghcr.io/ardoviniandrea/viniplay:latest
+    container_name: viniplay
+    restart: unless-stopped
+    environment:
+      SESSION_SECRET: ${VINIPLAY_SESSION_SECRET:?run ./install.sh}
+      TZ: ${TZ:?run ./install.sh}
+    volumes:
+      - ./data:/data
+      - ./dvr:/dvr
+    ports:
+      - "8998:8998"

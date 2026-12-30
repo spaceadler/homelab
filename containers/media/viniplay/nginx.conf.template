@@ -1,0 +1,10 @@
+# ViniPlay → http://tv.<domain>
+server {
+    include snippets/listen.conf;
+    server_name tv.*;
+    location / {
+        proxy_pass http://${TS_IP}:8998;
+        include snippets/proxy.conf;
+        include snippets/frame.conf; # adlerOS may show it in a window
+    }
+}

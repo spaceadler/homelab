@@ -173,7 +173,7 @@ graph TB
 flowchart LR
     core["Core: Nginx · Pi-hole · Vaultwarden · adlerOS"]
     core --- sys["System<br/>Glance · Beszel · Cup"]
-    core --- media["Media<br/>Immich · Stremio · Navidrome<br/>Jellyfin · Audiobookshelf"]
+    core --- media["Media<br/>Immich · Stremio · Navidrome<br/>Jellyfin · Audiobookshelf · ViniPlay"]
     core --- know["Knowledge<br/>Globnotes · Memos · BookStack · Miniflux<br/>Karakeep · Kiwix · 4get"]
     core --- prod["Productivity<br/>Vikunja · Super Productivity · Radicale · Paperless-ngx · CryptPad · Nomie"]
     core --- life["Life<br/>Dawarich · Home Assistant · Monica · TREK<br/>AirTrail · Yamtrack · Ghostfolio · Maybe"]
