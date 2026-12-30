@@ -114,8 +114,18 @@ Places and Home. Your data stays in each app, with its own accounts.
 | Home | Home Assistant |
 | Live Usage | Beszel |
 
-Trips is an extra of adlerOS's. It needs none of these, and shows your flights if you
-have AirTrail, which the menu marks as optional and doesn't tick.
+adlerOS has a few extras too, which wait in All apps and are there if you want them.
+The menu marks their apps as optional and doesn't tick them.
+
+| Extra in adlerOS | Shows what's in |
+| --- | --- |
+| Web | 4get |
+| Code | Gitea |
+| Torrents | qBittorrent |
+| Sync | Syncthing |
+| Recipes | Mealie, which this homelab doesn't install. Run your own and import it in the App Store |
+| Mood | Nothing else, and it reads Nomie's entries if you have it |
+| Trips | Nothing else, and it shows your flights if you have AirTrail |
 
 The first time you run `install.sh` with adlerOS, the ones in the table are ticked in the menu,
 and `--yes` takes them. If you untick some, it says
