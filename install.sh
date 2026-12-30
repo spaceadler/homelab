@@ -493,10 +493,11 @@ configure_globals() {
 
 # The apps adlerOS's own apps sit on (Music on Navidrome, Gallery on Immich):
 # those of its list, catalog/built-on.tsv, that this catalog has, in its order.
+# adleros_apps optional: the ones under its extras (AirTrail, for Trips).
 adleros_apps() {
-    local list="$ADLEROS_DIR/catalog/built-on.tsv" a on
+    local tier=${1:-} list="$ADLEROS_DIR/catalog/built-on.tsv" a on
     if [ $ADLEROS_ON = 0 ] || [ ! -f "$list" ]; then return 0; fi
-    on=" $(awk -F'\t' '!/^#/ && NF >= 2 { print $2 }' "$list" | tr '\n' ' ') "
+    on=" $(awk -F'\t' -v tier="$tier" '!/^#/ && NF >= 2 && $6 == tier { print $2 }' "$list" | tr '\n' ' ') "
     for a in "${ORDER[@]}"; do
         if [ "${GENRE[$a]}" != core ] && [[ $on == *" $a "* ]]; then printf '%s ' "$a"; fi
     done
@@ -509,13 +510,14 @@ apps_chosen() { grep -qE '^APPS=.' "$CONFIG" 2>/dev/null; }
 # app_menu "apps to tick" ["a line about them"]: prints the chosen non-core
 # apps, space-separated.
 app_menu() {
-    local current=" $1 " note=${2:-} best a g about state rows height list args=()
-    best=" $(adleros_apps)"
+    local current=" $1 " note=${2:-} best extra a g about state rows height list args=()
+    best=" $(adleros_apps)" extra=" $(adleros_apps optional)"
     if command -v whiptail >/dev/null; then
         for a in "${ORDER[@]}"; do
             [ "${GENRE[$a]}" = core ] && continue
             state=OFF about=${ABOUT[$a]}
             [[ $best == *" $a "* ]] && about="(recommended) $about"
+            [[ $extra == *" $a "* ]] && about="(optional, for adlerOS) $about"
             [[ $current == *" $a "* ]] && state=ON
             args+=("$a" "$(printf '%-13s %s' "${GENRE[$a]}" "$about")" "$state")
         done

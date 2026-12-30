@@ -112,7 +112,10 @@ Places and Home. Your data stays in each app, with its own accounts.
 | Home | Home Assistant |
 | Live Usage | Beszel |
 
-The first time you run `install.sh` with adlerOS, these are ticked in the menu,
+Trips is an extra of adlerOS's. It needs none of these, and shows your flights if you
+have AirTrail, which the menu marks as optional and doesn't tick.
+
+The first time you run `install.sh` with adlerOS, the ones in the table are ticked in the menu,
 and `--yes` takes them. If you untick some, it says
 what you'd be missing and offers them once more. Most of adlerOS's apps still show the
 files in `storage/` then, with much less to them. What you chose is kept in
