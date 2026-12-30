@@ -89,7 +89,9 @@ read the changelogs first.
 **How `install.sh` behaves:**
 
 - **It doesn't prompt** with `--apps "immich memos …"` or `--yes`.
-  `--apps` sets the *whole* list, so name everything you want.
+  `--apps` sets the *whole* list, so name everything you want. `--yes` keeps
+  the list you have, and on a new homelab takes the
+  [apps adlerOS sits on](apps.md#the-ones-adleros-sits-on).
 - **Secrets are made once and kept.** Re-running never changes a password.
   If a newer version of the repo adds a setting to an app's `.env.example`,
   it's appended to your `.env`.

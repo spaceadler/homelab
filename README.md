@@ -180,7 +180,7 @@ flowchart LR
     core --- files["Files<br/>Syncthing · File Browser · Gitea · qBittorrent"]
 ```
 
-Core is always installed; the rest you pick by genre. Every address, port and first login: **[docs/apps.md](docs/apps.md)**. The source of truth is [`containers/catalog.tsv`](containers/catalog.tsv).
+Core is always installed; the rest you pick by genre. On a new homelab with adlerOS, the apps [its own apps sit on](docs/apps.md#the-ones-adleros-sits-on) start out ticked. Every address, port and first login: **[docs/apps.md](docs/apps.md)**. The source of truth is [`containers/catalog.tsv`](containers/catalog.tsv).
 
 ## The Home Screen
 

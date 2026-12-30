@@ -82,8 +82,11 @@ It works through these steps, printing what it's doing as it goes:
    timezone, and where your files go (default `~/homelab/storage`; point
    it at a bigger disk if you have one).
 5. **The app menu:** Nginx, Pi-hole and Vaultwarden are always included.
-   Tick what you want with Space, then press Enter. The list, with what
-   each app does, is in [docs/apps.md](docs/apps.md).
+   If you took adlerOS, the apps its own apps sit on (Navidrome for
+   Music, Immich for Gallery and so on) are ticked to begin with. Tick and
+   untick with Space, then press Enter. With less than 8 GB of memory, pick
+   fewer: [what they need](docs/hardware.md#memory). The list, with what each
+   app does, is in [docs/apps.md](docs/apps.md).
 6. **Setup and start:** generates every password and writes the configs;
    then adlerOS's own installer (run with `--homelab`) asks your first name,
    sets adlerOS up in `containers/core/os/` with its helper, and starts it;

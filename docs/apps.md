@@ -5,7 +5,8 @@
 ## The apps and their addresses
 
 Core apps are always installed; everything else you pick in
-`install.sh`'s menu, by genre. Addresses below use the default domain,
+`install.sh`'s menu, by genre. The first time, the ones
+[adlerOS's own apps sit on](#the-ones-adleros-sits-on) are already ticked. Addresses below use the default domain,
 `homelab.local`. **Port** is the direct `http://<tailscale-ip>:<port>`
 address. This list is generated from
 [`containers/catalog.tsv`](../containers/catalog.tsv), which is also what the
@@ -86,6 +87,34 @@ installer reads.
 A few apps answer on a second name or port as well: CryptPad's sandbox at
 `workspacesb.`, Nomie's database at `trackdb.` (CouchDB, port 5984),
 Stremio's streaming server on port 11470, and Gitea's SSH on port 222.
+
+### The ones adlerOS sits on
+
+Many of adlerOS's own apps show what's in one of these. Your data stays in that
+app, with its own accounts.
+
+| In adlerOS | Shows what's in |
+| --- | --- |
+| Music | Navidrome |
+| Gallery | Immich |
+| Places | Dawarich |
+| Documents | Paperless-ngx |
+| Calendar | Radicale |
+| Contacts | Radicale, and Monica for your notes about people |
+| Tasks | Vikunja |
+| Videos | Jellyfin |
+| Podcasts, Books | Audiobookshelf |
+| News | Miniflux |
+| Home | Home Assistant |
+| Live Usage | Beszel |
+
+The first time you run `install.sh` with adlerOS, these are ticked in the menu,
+and `--yes` takes them. Untick what you don't want. Most of adlerOS's apps
+also work on their own, on the files in `storage/`. What you chose is kept in
+`APPS` in `homelab.env`, and running it again never adds to that by itself. The
+list comes from adlerOS (`catalog/built-on.tsv` in its repository), so a new one
+there is ticked in the next new homelab. Together they need
+[a machine with 8 GB](hardware.md#memory).
 
 ## First logins
 

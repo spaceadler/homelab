@@ -7,7 +7,8 @@
 #   ./install.sh --no-host               skip packages, Tailscale and firewall
 #   ./install.sh --no-start              write config only, start nothing
 #   ./install.sh --no-adleros            the homelab on its own, no home screen
-#   ./install.sh --yes                   take every default, never prompt
+#   ./install.sh --yes                   take every default, never prompt (the
+#                                        first time, the apps adlerOS's sit on)
 #
 # Safe to re-run, and meant to be: after `git pull`, after editing
 # homelab.env, or to add apps. Secrets are generated once and then kept.
@@ -490,9 +491,25 @@ configure_globals() {
     done
 }
 
-# Prints the chosen non-core apps, space-separated.
+# The apps adlerOS's own apps sit on (Music on Navidrome, Gallery on Immich):
+# those of its list, catalog/built-on.tsv, that this catalog has, in its order.
+adleros_apps() {
+    local list="$ADLEROS_DIR/catalog/built-on.tsv" a on
+    if [ $ADLEROS_ON = 0 ] || [ ! -f "$list" ]; then return 0; fi
+    on=" $(awk -F'\t' '!/^#/ && NF >= 2 { print $2 }' "$list" | tr '\n' ' ') "
+    for a in "${ORDER[@]}"; do
+        if [ "${GENRE[$a]}" != core ] && [[ $on == *" $a "* ]]; then printf '%s ' "$a"; fi
+    done
+}
+
+# Whether you've chosen apps before. APPS="" is a choice too (none); the
+# APPS= of homelab.env.example, with nothing after it, isn't one yet.
+apps_chosen() { grep -qE '^APPS=.' "$CONFIG" 2>/dev/null; }
+
+# app_menu "apps to tick" ["a line about them"]: prints the chosen non-core
+# apps, space-separated.
 app_menu() {
-    local current=" $1 " a g state rows height list args=()
+    local current=" $1 " note=${2:-} a g state rows height list args=()
     if command -v whiptail >/dev/null; then
         for a in "${ORDER[@]}"; do
             [ "${GENRE[$a]}" = core ] && continue
@@ -502,40 +519,58 @@ app_menu() {
         done
         rows=$(tput lines 2>/dev/null || echo 24)
         height=$((rows < 44 ? rows - 2 : 42))
-        list=$((height - 9))
+        list=$((height - 10))
         whiptail --title "Homelab apps" --separate-output --checklist \
-            "Nginx, Pi-hole and Vaultwarden are always installed$([ $ADLEROS_ON = 1 ] && echo ', and adlerOS'). Space toggles, Enter confirms." \
+            "Nginx, Pi-hole and Vaultwarden are always installed$([ $ADLEROS_ON = 1 ] && echo ', and adlerOS'). Space toggles, Enter confirms.${note:+ $note}" \
             "$height" 110 "$list" "${args[@]}" 3>&1 1>&2 2>&3 </dev/tty | tr '\n' ' '
         return
     fi
-    # No whiptail: ask per genre.
-    local genres=() out="" ans def apps
+    # No whiptail: ask per genre. Enter keeps what's ticked in it, y takes all
+    # of it, n none.
+    [ -z "$note" ] || info "$note" >&2
+    local genres=() out="" ans apps ticked
     for a in "${ORDER[@]}"; do
         g=${GENRE[$a]}
         [ "$g" = core ] && continue
         [[ " ${genres[*]} " == *" $g "* ]] || genres+=("$g")
     done
     for g in "${genres[@]}"; do
-        apps="" def=n
+        apps="" ticked=""
         for a in "${ORDER[@]}"; do
             [ "${GENRE[$a]}" = "$g" ] || continue
             apps+="$a "
-            [[ $current == *" $a "* ]] && def=y
+            if [[ $current == *" $a "* ]]; then ticked+="$a "; fi
         done
-        read -r -p "    $g (${apps% })? [$def]: " ans </dev/tty || true
-        [[ ${ans:-$def} =~ ^[Yy] ]] && out+="$apps"
+        ticked=${ticked% }
+        read -r -p "    $g (${apps% })? y for all, n for none [${ticked:-n}]: " ans </dev/tty || true
+        case $ans in
+        [Yy]*) out+="$apps" ;;
+        "") out+="$ticked " ;;
+        esac
     done
     printf '%s' "$out"
 }
 
 select_apps() {
     step "Apps"
-    local wanted a picked=""
+    local wanted a picked="" note="" memory
     if [ $HAVE_APPS_FLAG = 1 ]; then
         wanted=$CLI_APPS
     else
         wanted=$(conf_get APPS)
-        if interactive; then wanted=$(app_menu "$wanted") || die "cancelled"; fi
+        if ! apps_chosen; then
+            # The first time: start from what adlerOS's own apps sit on.
+            wanted=$(adleros_apps)
+            if [ -n "$wanted" ]; then
+                note="Ticked: the apps adlerOS's own show what's in."
+                info "adlerOS's own apps show what's in these: ${wanted% }"
+                memory=$(awk '/^MemTotal:/ { print int($2 / 1048576 + 0.5) }' /proc/meminfo 2>/dev/null || echo 0)
+                if [ "$memory" -gt 0 ] && [ "$memory" -lt 8 ]; then
+                    warn "all of them want a machine with 8 GB of memory, and this one has $memory: pick fewer (docs/hardware.md)"
+                fi
+            fi
+        fi
+        if interactive; then wanted=$(app_menu "$wanted" "$note") || die "cancelled"; fi
     fi
     for a in $wanted; do
         [ -n "${GENRE[$a]+x}" ] || die "unknown app '$a' (the list is containers/catalog.tsv)"
@@ -754,7 +789,7 @@ main() {
         --no-start) DO_START=0 && shift ;;
         --no-adleros) ADLEROS_FLAG=off && shift ;;
         -y | --yes) ASSUME_YES=1 && shift ;;
-        -h | --help) sed -n '2,15p' "$0" | sed -E 's/^# ?//' && exit 0 ;;
+        -h | --help) sed -n '2,16p' "$0" | sed -E 's/^# ?//' && exit 0 ;;
         *) die "unknown option '$1' (see --help)" ;;
         esac
     done
