@@ -1,0 +1,9 @@
+# Jellyfin → http://media.<domain>
+server {
+    include snippets/listen.conf;
+    server_name media.*;
+    location / {
+        proxy_pass http://${TS_IP}:8096;
+        include snippets/proxy.conf;
+    }
+}

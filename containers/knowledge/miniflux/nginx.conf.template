@@ -1,0 +1,10 @@
+# Miniflux → http://news.<domain>
+server {
+    include snippets/listen.conf;
+    server_name news.*;
+    location / {
+        proxy_pass http://${TS_IP}:8390;
+        include snippets/proxy.conf;
+        include snippets/frame.conf; # adlerOS may show it in a window
+    }
+}

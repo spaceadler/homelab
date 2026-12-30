@@ -1,0 +1,18 @@
+# Home Assistant → http://house.<domain>
+server {
+    include snippets/listen.conf;
+    server_name house.*;
+    location / {
+        proxy_pass http://${TS_IP}:8123;
+        # Not snippets/proxy.conf: Home Assistant refuses every request with an
+        # X-Forwarded-For header until its configuration.yaml names the proxy.
+        # Without that header it works as it is.
+        proxy_http_version 1.1;
+        proxy_set_header Host       $host;
+        proxy_set_header Upgrade    $http_upgrade;
+        proxy_set_header Connection $connection_upgrade;
+        proxy_read_timeout 1h;
+        proxy_send_timeout 1h;
+        include snippets/frame.conf; # adlerOS may show it in a window
+    }
+}

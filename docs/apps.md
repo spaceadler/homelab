@@ -35,6 +35,7 @@ installer reads.
 | Immich | Photos and videos, with phone backup | `http://gallery.homelab.local` | 2283 |
 | Stremio | Streaming server for the Stremio apps | `http://watch.homelab.local` | 5543 |
 | Navidrome | Music streaming (Subsonic apps work too) | `http://music.homelab.local` | 4533 |
+| Jellyfin | Films and series, streamed to every device | `http://media.homelab.local` | 8096 |
 | Audiobookshelf | Audiobooks, podcasts and e-books | `http://audiobook.homelab.local` | 13378 |
 
 ### Knowledge
@@ -44,6 +45,7 @@ installer reads.
 | Globnotes | Markdown notes in storage/Notes (Obsidian-compatible) | `http://notes.homelab.local` | 8487 |
 | Memos | Quick thoughts, Twitter-style | `http://memos.homelab.local` | 5230 |
 | BookStack | Wiki: shelves, books, chapters, pages | `http://books.homelab.local` | 6875 |
+| Miniflux | Feed reader for the sites you follow | `http://news.homelab.local` | 8390 |
 | Karakeep | Bookmarks that archive the page itself | `http://bookmarks.homelab.local` | 3786 |
 | Kiwix | Offline Wikipedia and other .zim archives | `http://wiki.homelab.local` | 8092 |
 | 4get | Private metasearch engine | `http://search.homelab.local` | 9364 |
@@ -64,6 +66,8 @@ installer reads.
 | App | What it's for | Address | Port |
 | --- | --- | --- | --- |
 | Dawarich | Location history (Google Timeline replacement) | `http://timeline.homelab.local` | 3001 |
+| Home Assistant | Smart home: lights, heating, sensors | `http://house.homelab.local` | 8123 |
+| Monica | Personal CRM: the people in your life | `http://people.homelab.local` | 8181 |
 | TREK | Trip planner | `http://trips.homelab.local` | 3210 |
 | AirTrail | Flight log | `http://fly.homelab.local` | 9478 |
 | Yamtrack | Movies, shows, anime, books and games you've watched/read/played | `http://catalogue.homelab.local` | 2143 |
@@ -99,6 +103,9 @@ Do that before you share your tailnet with anyone. The exceptions:
 | File Browser | `admin` / `FILEBROWSER_ADMIN_PASSWORD` (reset to this on every start, so change it in `.env`) |
 | Syncthing | `SYNCTHING_GUI_USER` / `SYNCTHING_GUI_PASSWORD` |
 | Radicale | `RADICALE_USER` / `RADICALE_PASSWORD` |
+| Miniflux | `admin` / `MINIFLUX_ADMIN_PASSWORD` |
+| Jellyfin | Its first page is a wizard that makes your account. Add a library on `/media/Movies` and one on `/media/Shows`. |
+| Home Assistant | Its first page makes your account, then looks for devices at home. |
 | Super Productivity sync | `WEBDAV_USERNAME` / `WEBDAV_PASSWORD`, under Settings → Sync → WebDAV |
 | Nomie's database | `admin` / `NOMIE_COUCHDB_PASSWORD`, under Settings → Storage → CouchDB |
 | Dawarich | Creates an admin `demo@dawarich.app` on first start; its post-start hook replaces the public default password with `DAWARICH_ADMIN_PASSWORD`. Change the email once you're in. |

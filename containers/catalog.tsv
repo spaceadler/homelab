@@ -22,10 +22,12 @@ system	cup	cup	9898	di:cup	Cup	Shows which container images have updates
 media	immich	gallery	2283	di:immich	Immich	Photos and videos, with phone backup
 media	stremio	watch	5543	di:stremio	Stremio	Streaming server for the Stremio apps
 media	navidrome	music	4533	di:navidrome	Navidrome	Music streaming (Subsonic apps work too)
+media	jellyfin	media	8096	di:jellyfin	Jellyfin	Films and series, streamed to every device
 media	audiobookshelf	audiobook	13378	di:audiobookshelf	Audiobookshelf	Audiobooks, podcasts and e-books
 knowledge	globnotes	notes	8487	-	Globnotes	Markdown notes in storage/Notes (Obsidian-compatible)
 knowledge	memos	memos	5230	di:memos	Memos	Quick thoughts, Twitter-style
 knowledge	bookstack	books	6875	di:bookstack	BookStack	Wiki: shelves, books, chapters, pages
+knowledge	miniflux	news	8390	di:miniflux	Miniflux	Feed reader for the sites you follow
 knowledge	karakeep	bookmarks	3786	di:karakeep-dark	Karakeep	Bookmarks that archive the page itself
 knowledge	kiwix	wiki	8092	di:kiwix	Kiwix	Offline Wikipedia and other .zim archives
 knowledge	4get	search	9364	-	4get	Private metasearch engine
@@ -36,6 +38,8 @@ productivity	paperless-ngx	docs	8302	di:paperless-ngx	Paperless-ngx	Scanned docu
 productivity	cryptpad	workspace	7000	di:cryptpad	CryptPad	End-to-end encrypted office suite (needs HTTPS)
 productivity	nomie	track	5005	di:nomie	Nomie	Life and mood tracking
 life	dawarich	timeline	3001	di:dawarich	Dawarich	Location history (Google Timeline replacement)
+life	home-assistant	house	8123	di:home-assistant	Home Assistant	Smart home: lights, heating, sensors
+life	monica	people	8181	di:monica	Monica	Personal CRM: the people in your life
 life	trek	trips	3210	-	TREK	Trip planner
 life	airtrail	fly	9478	-	AirTrail	Flight log
 life	yamtrack	catalogue	2143	di:yamtrack	Yamtrack	Movies, shows, anime, books and games you've watched/read/played

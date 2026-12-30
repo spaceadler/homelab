@@ -20,13 +20,14 @@ the apps themselves, are specific to your machine, and are never committed;
 │   │                       #   (generated) all written by adlerOS's own installer,
 │   │                       #   with adlerOS itself in core/os/adleros)
 │   ├── system/             # glance · beszel · cup
-│   ├── media/              # immich · stremio · navidrome · audiobookshelf
-│   ├── knowledge/          # globnotes · memos · bookstack ·
+│   ├── media/              # immich · stremio · navidrome · jellyfin ·
+│   │                       #   audiobookshelf
+│   ├── knowledge/          # globnotes · memos · bookstack · miniflux ·
 │   │                       #   karakeep · kiwix · 4get
 │   ├── productivity/       # vikunja · super-productivity · radicale ·
 │   │                       #   paperless-ngx · cryptpad · nomie
-│   ├── life/               # dawarich · trek · airtrail · yamtrack ·
-│   │                       #   ghostfolio · maybe
+│   ├── life/               # dawarich · home-assistant · monica · trek ·
+│   │                       #   airtrail · yamtrack · ghostfolio · maybe
 │   ├── files/              # syncthing · filebrowser · gitea · qbittorrent
 │   └── extras/             # (generated) apps you imported in the App Store
 ├── storage/                # your files, as plain folders (or STORAGE_DIR elsewhere)
@@ -35,7 +36,7 @@ the apps themselves, are specific to your machine, and are never committed;
 │   ├── Files/              #   general files
 │   ├── Gallery/            #   Immich: originals, thumbnails, encoded video
 │   ├── Inbox/              #   drop scans here; Paperless-ngx imports them
-│   ├── Media/              #   Music, Audiobooks, Podcasts, Books, Kiwix, …
+│   ├── Media/              #   Music, Movies, Shows, Audiobooks, Podcasts, Books, …
 │   └── Notes/              #   Markdown notes: Globnotes, Obsidian, any editor
 ├── backup/containers/      # (generated) dated copies from scripts/backup.sh
 ├── dev/                    # your own git repositories (synced with Syncthing)

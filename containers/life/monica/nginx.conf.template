@@ -1,0 +1,9 @@
+# Monica → http://people.<domain>
+server {
+    include snippets/listen.conf;
+    server_name people.*;
+    location / {
+        proxy_pass http://${TS_IP}:8181;
+        include snippets/proxy.conf;
+    }
+}

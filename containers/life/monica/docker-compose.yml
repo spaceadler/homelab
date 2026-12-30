@@ -1,0 +1,39 @@
+# Monica: a personal CRM (the people in your life, what you talked about,
+# birthdays). adlerOS's Contacts reads and writes it. The first account you
+# register is yours.
+services:
+  monica:
+    image: monica:4
+    container_name: monica
+    restart: unless-stopped
+    depends_on: [db]
+    environment:
+      # "production" would make every link https://, which this isn't until you
+      # set up TLS; behind nginx, APP_TRUSTED_PROXIES gets that right by itself.
+      APP_ENV: local
+      APP_DEBUG: "false"
+      APP_KEY: ${MONICA_APP_KEY:?run ./install.sh}
+      # Links in its emails; pages use whatever address you reach it at.
+      APP_URL: ${URL_SCHEME:-http}://people.${DOMAIN:?run ./install.sh}
+      APP_TRUSTED_PROXIES: "*"
+      APP_DISABLE_SIGNUP: "false"
+      DB_HOST: db
+      DB_DATABASE: monica
+      DB_USERNAME: monica
+      DB_PASSWORD: ${MONICA_DB_PASSWORD:?run ./install.sh}
+      APP_TIMEZONE: ${TZ:?run ./install.sh}
+    volumes:
+      - ./data:/var/www/html/storage
+    ports:
+      - "8181:80"
+
+  db:
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      MARIADB_RANDOM_ROOT_PASSWORD: "true"
+      MARIADB_DATABASE: monica
+      MARIADB_USER: monica
+      MARIADB_PASSWORD: ${MONICA_DB_PASSWORD:?run ./install.sh}
+    volumes:
+      - ./db:/var/lib/mysql

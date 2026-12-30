@@ -27,8 +27,8 @@ ADLEROS_REPO_DEFAULT="https://github.com/spaceadler/adleros.git"
 # Tried in turn when the one before can't be reached: the Gitea it's pushed to.
 ADLEROS_MIRRORS_DEFAULT="https://git.spaceadler.com/spaceadler/adleros.git"
 STORAGE_SUBDIRS=(Documents Downloads Files Gallery Inbox Notes
-    Media/Audiobooks Media/Books Media/Kiwix Media/Music Media/Podcasts
-    Media/Recordings Media/Screenshots)
+    Media/Audiobooks Media/Books Media/Kiwix Media/Movies Media/Music
+    Media/Podcasts Media/Recordings Media/Screenshots Media/Shows)
 # Copied into every app's .env, so `docker compose` works in any app folder.
 GLOBAL_KEYS=(DOMAIN TZ PUID PGID HOMELAB_DIR STORAGE_DIR TS_IP VAULT_HOST URL_SCHEME)
 

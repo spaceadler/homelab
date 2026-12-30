@@ -1,0 +1,19 @@
+# Jellyfin: films and series from storage/Media, streamed to every device.
+# Its first page is a wizard: make your account, and add a library on
+# /media/Movies and one on /media/Shows. adlerOS's Videos plays from it.
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    container_name: jellyfin
+    restart: unless-stopped
+    user: ${PUID:?run ./install.sh}:${PGID:?run ./install.sh}
+    environment:
+      TZ: ${TZ:?run ./install.sh}
+    volumes:
+      - ./config:/config
+      # Rebuildable: posters at every size, and video being converted. A folder
+      # and not a volume, because Jellyfin runs as you and couldn't write to one.
+      - ./cache:/cache
+      - ${STORAGE_DIR:?run ./install.sh}/Media:/media:ro
+    ports:
+      - "8096:8096"
