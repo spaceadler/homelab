@@ -6,7 +6,8 @@
 
 Core apps are always installed; everything else you pick in
 `install.sh`'s menu, by genre. The first time, the ones
-[adlerOS's own apps sit on](#the-ones-adleros-sits-on) are already ticked. Addresses below use the default domain,
+[adlerOS's own apps sit on](#the-ones-adleros-sits-on) are already ticked, and strongly
+recommended. Addresses below use the default domain,
 `homelab.local`. **Port** is the direct `http://<tailscale-ip>:<port>`
 address. This list is generated from
 [`containers/catalog.tsv`](../containers/catalog.tsv), which is also what the
@@ -90,8 +91,11 @@ Stremio's streaming server on port 11470, and Gitea's SSH on port 222.
 
 ### The ones adlerOS sits on
 
-Many of adlerOS's own apps show what's in one of these. Your data stays in that
-app, with its own accounts.
+**Install these if you want to use adlerOS properly.** Nothing breaks without them,
+and adlerOS runs with none of them. But most of its own apps show what's in one of
+these, so without them you pretty much have a home screen: no albums in Gallery, no
+search inside your documents, no calendar shared with your phone, and nothing at all in
+Places and Home. Your data stays in each app, with its own accounts.
 
 | In adlerOS | Shows what's in |
 | --- | --- |
@@ -109,8 +113,9 @@ app, with its own accounts.
 | Live Usage | Beszel |
 
 The first time you run `install.sh` with adlerOS, these are ticked in the menu,
-and `--yes` takes them. Untick what you don't want. Most of adlerOS's apps
-also work on their own, on the files in `storage/`. What you chose is kept in
+and `--yes` takes them. If you untick some, it says
+what you'd be missing and offers them once more. Most of adlerOS's apps still show the
+files in `storage/` then, with much less to them. What you chose is kept in
 `APPS` in `homelab.env`, and running it again never adds to that by itself. The
 list comes from adlerOS (`catalog/built-on.tsv` in its repository), so a new one
 there is ticked in the next new homelab. Together they need

@@ -509,13 +509,15 @@ apps_chosen() { grep -qE '^APPS=.' "$CONFIG" 2>/dev/null; }
 # app_menu "apps to tick" ["a line about them"]: prints the chosen non-core
 # apps, space-separated.
 app_menu() {
-    local current=" $1 " note=${2:-} a g state rows height list args=()
+    local current=" $1 " note=${2:-} best a g about state rows height list args=()
+    best=" $(adleros_apps)"
     if command -v whiptail >/dev/null; then
         for a in "${ORDER[@]}"; do
             [ "${GENRE[$a]}" = core ] && continue
-            state=OFF
+            state=OFF about=${ABOUT[$a]}
+            [[ $best == *" $a "* ]] && about="(recommended) $about"
             [[ $current == *" $a "* ]] && state=ON
-            args+=("$a" "$(printf '%-13s %s' "${GENRE[$a]}" "${ABOUT[$a]}")" "$state")
+            args+=("$a" "$(printf '%-13s %s' "${GENRE[$a]}" "$about")" "$state")
         done
         rows=$(tput lines 2>/dev/null || echo 24)
         height=$((rows < 44 ? rows - 2 : 42))
@@ -553,7 +555,7 @@ app_menu() {
 
 select_apps() {
     step "Apps"
-    local wanted a picked="" note="" memory
+    local wanted a picked="" note="" missing="" memory
     if [ $HAVE_APPS_FLAG = 1 ]; then
         wanted=$CLI_APPS
     else
@@ -562,8 +564,10 @@ select_apps() {
             # The first time: start from what adlerOS's own apps sit on.
             wanted=$(adleros_apps)
             if [ -n "$wanted" ]; then
-                note="Ticked: the apps adlerOS's own show what's in."
-                info "adlerOS's own apps show what's in these: ${wanted% }"
+                note="The recommended ones aren't required, but adlerOS's own apps need them to work properly."
+                info "Strongly recommended: ${wanted% }"
+                info "adlerOS's own apps (Music, Gallery, Calendar and the rest) show what's in these."
+                info "You can do without them, but to use adlerOS properly you pretty much need them."
                 memory=$(awk '/^MemTotal:/ { print int($2 / 1048576 + 0.5) }' /proc/meminfo 2>/dev/null || echo 0)
                 if [ "$memory" -gt 0 ] && [ "$memory" -lt 8 ]; then
                     warn "all of them want a machine with 8 GB of memory, and this one has $memory: pick fewer (docs/hardware.md)"
@@ -571,6 +575,17 @@ select_apps() {
             fi
         fi
         if interactive; then wanted=$(app_menu "$wanted" "$note") || die "cancelled"; fi
+    fi
+    # Left out some of the recommended: say so, and the first time offer them once more.
+    if [ $HAVE_APPS_FLAG = 1 ] || [ -n "$note" ]; then
+        for a in $(adleros_apps); do
+            [[ " $wanted " == *" $a "* ]] || missing+="$a "
+        done
+        if [ -n "$missing" ]; then
+            warn "left out, though strongly recommended with adlerOS: ${missing% }"
+            info "its own apps that show what's in them will do much less, or nothing (docs/apps.md)"
+            if [ $HAVE_APPS_FLAG = 0 ] && interactive && confirm "Add them after all?"; then wanted+=" $missing"; fi
+        fi
     fi
     for a in $wanted; do
         [ -n "${GENRE[$a]+x}" ] || die "unknown app '$a' (the list is containers/catalog.tsv)"
