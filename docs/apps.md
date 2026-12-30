@@ -154,7 +154,7 @@ Do that before you share your tailnet with anyone. The exceptions:
 | Radicale | `RADICALE_USER` / `RADICALE_PASSWORD` |
 | Miniflux | `admin` / `MINIFLUX_ADMIN_PASSWORD` |
 | Jellyfin | Its first page is a wizard that makes your account. Add a library on `/media/Movies` and one on `/media/Shows`. |
-| ViniPlay | Its first page makes your admin account. Take a password you use nowhere else, since ViniPlay keeps it readable. Then add your playlist and the address of a TV guide (EPG) in its settings. |
+| ViniPlay | Its first page makes your admin account. Take a password you use nowhere else, since ViniPlay keeps it readable. Then connect it in adlerOS's Live TV and add your playlists and TV guides there, or in its own settings without adlerOS. |
 | Home Assistant | Its first page makes your account, then looks for devices at home. |
 | Super Productivity sync | `WEBDAV_USERNAME` / `WEBDAV_PASSWORD`, under Settings → Sync → WebDAV |
 | Nomie's database | `admin` / `NOMIE_COUCHDB_PASSWORD`, under Settings → Storage → CouchDB |
