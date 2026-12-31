@@ -12,6 +12,7 @@ on HTTPS pages:
 | --- | --- |
 | Vaultwarden | The web vault, which needs the browser's crypto API (HTTPS-only); the Bitwarden apps expect HTTPS too. |
 | CryptPad | CryptPad's own docs require HTTPS for anything beyond local testing. |
+| Matrix | Element, its page, needs the browser's crypto API (HTTPS-only). |
 | Nomie, Super Productivity | Installing as an app on your phone, and working offline. |
 
 There are two ways to get HTTPS, and this repo supports both:

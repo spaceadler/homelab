@@ -1,0 +1,13 @@
+# Matrix → http://chats.<domain>: Element, with Synapse under /_matrix.
+# Not snippets/frame.conf: Element frames a page of its own too, so 'self' has
+# to stay allowed next to adlerOS.
+server {
+    include snippets/listen.conf;
+    server_name chats.*;
+    location / {
+        proxy_pass http://${TS_IP}:8778;
+        include snippets/proxy.conf;
+        proxy_hide_header Content-Security-Policy;
+        add_header Content-Security-Policy "frame-ancestors 'self' $adleros_origin" always;
+    }
+}

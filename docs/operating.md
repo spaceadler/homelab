@@ -25,7 +25,7 @@ the apps themselves, are specific to your machine, and are never committed;
 │   ├── knowledge/          # globnotes · memos · bookstack · miniflux ·
 │   │                       #   karakeep · kiwix · 4get
 │   ├── productivity/       # vikunja · super-productivity · radicale ·
-│   │                       #   paperless-ngx · cryptpad · nomie
+│   │                       #   paperless-ngx · cryptpad · nomie · matrix
 │   ├── life/               # dawarich · home-assistant · monica · trek ·
 │   │                       #   airtrail · yamtrack · ghostfolio · maybe
 │   ├── files/              # syncthing · filebrowser · gitea · qbittorrent

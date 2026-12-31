@@ -63,6 +63,7 @@ installer reads.
 | Paperless-ngx | Scanned documents with OCR and search | `http://docs.homelab.local` | 8302 |
 | CryptPad | End-to-end encrypted office suite (needs [HTTPS](tls.md)) | `http://workspace.homelab.local` | 7000 |
 | Nomie | Life and mood tracking | `http://track.homelab.local` | 5005 |
+| Matrix | Your chats in one place: WhatsApp, Instagram, Telegram, Signal, Discord (needs [HTTPS](tls.md)) | `http://chats.homelab.local` | 8778 |
 
 ### Life
 
@@ -163,10 +164,32 @@ Do that before you share your tailnet with anyone. The exceptions:
 | qBittorrent | User `admin` with a temporary password, which `install.sh` prints after the first start. |
 | Gitea | Shows an installer on first visit; the defaults are fine. |
 | CryptPad | Register the first account, then make it the admin: its public signing key (Settings → Account) into `CRYPTPAD_ADMIN_KEYS` in `.env`, then `./install.sh` again and restart it (`docker compose restart`). To use it in adlerOS's windows rather than a tab, turn on Administration → *Enable remote embedding*: `embed-patch.sh` and its nginx route then let only adlerOS frame it. |
+| Matrix | `MATRIX_USER` / `MATRIX_PASSWORD`. Then [link your chat apps](#linking-your-chat-apps). |
 | Globnotes | No login by default, because being on your tailnet is the login. Set `GLOBNOTES_AUTH_TYPE=password` in its `.env` to add one. |
 
 Each value lives in that app's `.env`, e.g.
 `containers/productivity/paperless-ngx/.env`.
+
+## Linking your chat apps
+
+Matrix keeps your chats on this machine, Element is the page you read them on, and
+a bridge for each app links it. Start a chat with the bridge's bot, send it the message below and
+do what it answers. Your chats appear by themselves after that.
+
+| App | Bot | Send it | What it wants |
+| --- | --- | --- | --- |
+| WhatsApp | `@whatsappbot` | `login qr` | A scan from Linked devices on your phone |
+| Signal | `@signalbot` | `login qr` | A scan from Linked devices on your phone |
+| Discord | `@discordbot` | `login-qr` | A scan in Discord's app |
+| Instagram | `@instagrambot` | `login` | Your username and password, or cookies from a browser |
+| Telegram | `@telegrambot` | `login qr` | A scan from Devices in its app. First put your own keys from [my.telegram.org](https://my.telegram.org) in `.env` and run `docker compose up -d` |
+
+WhatsApp sends its history once, when you link it. None of these companies offers this for a
+personal account, so there's always some chance that one of them logs you out or blocks the
+account. The bridges' own [documentation](https://docs.mau.fi/bridges/) has the details.
+
+The images are pinned to a version. When an app changes something and a bridge stops working,
+a newer version in `docker-compose.yml` is usually the fix.
 
 ---
 

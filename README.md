@@ -175,7 +175,7 @@ flowchart LR
     core --- sys["System<br/>Glance · Beszel · Cup"]
     core --- media["Media<br/>Immich · Stremio · Navidrome<br/>Jellyfin · Audiobookshelf · ViniPlay"]
     core --- know["Knowledge<br/>Globnotes · Memos · BookStack · Miniflux<br/>Karakeep · Kiwix · 4get"]
-    core --- prod["Productivity<br/>Vikunja · Super Productivity · Radicale · Paperless-ngx · CryptPad · Nomie"]
+    core --- prod["Productivity<br/>Vikunja · Super Productivity · Radicale<br/>Paperless-ngx · CryptPad · Nomie · Matrix"]
     core --- life["Life<br/>Dawarich · Home Assistant · Monica · TREK<br/>AirTrail · Yamtrack · Ghostfolio · Maybe"]
     core --- files["Files<br/>Syncthing · File Browser · Gitea · qBittorrent"]
 ```
